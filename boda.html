@@ -14,14 +14,25 @@
   #apertura.abierto { opacity:0; pointer-events:none; }
   #apertura .nombres { font-family:Georgia,serif; color:#f3d9a4; font-size:2rem; letter-spacing:.15em; margin-bottom:6px; }
   #apertura .fecha { color:#e8c9cf; letter-spacing:.3em; font-size:.8rem; margin-bottom:38px; }
-  .escena { perspective:900px; }
-  .caja { position:relative; width:230px; height:150px; margin:0 auto; }
-  .caja .base { position:absolute; inset:0; background:linear-gradient(180deg,#8e2438,#5e1224); border:2px solid #c9a24b; border-radius:10px; box-shadow:0 24px 50px rgba(0,0,0,.5); display:flex; align-items:center; justify-content:center; }
-  .anillo { font-size:3.4rem; filter:drop-shadow(0 0 14px rgba(255,215,130,.9)); animation:brillo 2s ease-in-out infinite; }
-  @keyframes brillo { 0%,100%{transform:scale(1)} 50%{transform:scale(1.08)} }
-  .caja .tapa { position:absolute; inset:0; background:linear-gradient(180deg,#a02c46,#6d1429); border:2px solid #c9a24b; border-radius:10px; transform-origin:top center; transition:transform 1.3s cubic-bezier(.6,0,.3,1); display:flex; align-items:center; justify-content:center; backface-visibility:hidden; }
-  .caja .tapa span { font-family:Georgia,serif; color:#f3d9a4; letter-spacing:.25em; font-size:.85rem; border:1px solid #c9a24b; padding:6px 14px; border-radius:999px; }
-  #apertura.abriendo .tapa { transform:rotateX(-112deg); }
+  .tarjeta { position:relative; width:250px; height:340px; margin:0 auto; filter:drop-shadow(0 24px 44px rgba(0,0,0,.5)); }
+  .tarjeta .mitad { position:absolute; top:0; width:51%; height:100%; overflow:hidden; transition:transform 1.15s cubic-bezier(.55,0,.25,1), opacity 1.15s ease; }
+  .tarjeta .mitad.izq { left:0; clip-path:polygon(0 0,100% 0,93% 9%,100% 18%,92% 27%,100% 36%,94% 45%,100% 54%,93% 63%,100% 72%,92% 81%,100% 90%,94% 100%,0 100%); }
+  .tarjeta .mitad.der { right:0; clip-path:polygon(7% 0,100% 0,100% 100%,6% 100%,0 90%,8% 81%,0 72%,7% 63%,0 54%,6% 45%,0 36%,8% 27%,0 18%,7% 9%); }
+  .tarjeta .cara { position:absolute; top:0; width:250px; height:100%; background:radial-gradient(ellipse at 50% 38%,#93334c 0%,#6d1429 62%,#4d0c1e 100%); border:2px solid #c9a24b; box-sizing:border-box; }
+  .tarjeta .izq .cara { left:0; border-right:none; border-radius:12px 0 0 12px; }
+  .tarjeta .der .cara { right:0; border-left:none; border-radius:0 12px 12px 0; }
+  .tarjeta .mono { position:absolute; left:50%; top:44%; transform:translate(-50%,-50%); width:118px; height:118px; border:2px solid #c9a24b; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:Georgia,serif; color:#f3d9a4; font-size:1.55rem; letter-spacing:.08em; box-shadow:inset 0 0 0 5px rgba(201,162,75,.25); background:rgba(66,9,26,.35); white-space:nowrap; }
+  .tarjeta .sub { position:absolute; left:50%; top:calc(44% + 84px); transform:translateX(-50%); color:#e8c9cf; letter-spacing:.34em; font-size:.62rem; white-space:nowrap; }
+  .tarjeta .sello { position:absolute; left:50%; top:44%; transform:translate(-50%,-50%); width:52px; height:52px; border-radius:50%; background:radial-gradient(circle at 35% 30%,#e9cd85,#b98a2e 70%); color:#5e1224; display:flex; align-items:center; justify-content:center; font-size:1.25rem; z-index:3; box-shadow:0 4px 14px rgba(0,0,0,.45), inset 0 0 0 3px rgba(94,18,36,.35); transition:transform .38s ease-in, opacity .38s ease-in; animation:selloBrilla 2.2s ease-in-out infinite; }
+  @keyframes selloBrilla { 0%,100%{ box-shadow:0 4px 14px rgba(0,0,0,.45), inset 0 0 0 3px rgba(94,18,36,.35) } 50%{ box-shadow:0 4px 14px rgba(0,0,0,.45), inset 0 0 0 3px rgba(94,18,36,.35), 0 0 22px 4px rgba(233,205,133,.45) } }
+  .tarjeta .luz { position:absolute; left:50%; top:0; width:5px; height:100%; margin-left:-2.5px; background:linear-gradient(180deg,rgba(255,236,180,0),#ffecb4 30%,#fff6d8 50%,#ffecb4 70%,rgba(255,236,180,0)); opacity:0; z-index:2; }
+  #apertura.rompiendo .sello { transform:translate(-50%,-50%) scale(1.5) rotate(24deg); opacity:0; }
+  #apertura.rompiendo .luz { animation:luzazo .8s ease-out .18s forwards; }
+  @keyframes luzazo { 0%{ opacity:0 } 25%{ opacity:1 } 100%{ opacity:0 } }
+  #apertura.rompiendo .mitad.izq { transform:translateX(-88%) rotate(-8deg); opacity:.25; }
+  #apertura.rompiendo .mitad.der { transform:translateX(88%) rotate(8deg); opacity:.25; }
+  .polvo { position:absolute; border-radius:50%; pointer-events:none; z-index:4; box-shadow:0 0 7px 1px rgba(255,220,150,.6); animation:polvo 1.25s ease-out forwards; }
+  @keyframes polvo { 0%{ transform:translate(0,0) scale(1); opacity:1 } 100%{ transform:translate(var(--x),var(--y)) scale(.15); opacity:0 } }
   #apertura .toca { margin-top:42px; color:#f7ead9; font-size:.95rem; letter-spacing:.2em; text-transform:uppercase; animation:parpadeo 1.8s ease-in-out infinite; }
   @keyframes parpadeo { 0%,100%{opacity:.55} 50%{opacity:1} }
 
@@ -73,11 +84,11 @@
 <div id="apertura">
   <div class="nombres">J &amp; C</div>
   <div class="fecha">12 · JUNIO · 2027</div>
-  <div class="escena">
-    <div class="caja">
-      <div class="base"><div class="anillo">💍</div></div>
-      <div class="tapa"><span>NUESTRA BODA</span></div>
-    </div>
+  <div class="tarjeta" id="tarjeta">
+    <div class="mitad izq"><div class="cara"><div class="mono">J &amp; C</div><div class="sub">NUESTRA BODA</div></div></div>
+    <div class="mitad der"><div class="cara"><div class="mono">J &amp; C</div><div class="sub">NUESTRA BODA</div></div></div>
+    <div class="luz"></div>
+    <div class="sello">💍</div>
   </div>
   <div class="toca">Toca para abrir</div>
 </div>
@@ -224,12 +235,26 @@
   var musica = document.getElementById("musica");
   var btnMusica = document.getElementById("btnMusica");
   apertura.addEventListener("click", function () {
-    apertura.classList.add("abriendo");
+    apertura.classList.add("rompiendo");
     musica.play().catch(function () {});
+    var tarjeta = document.getElementById("tarjeta");
+    var dorados = ["#f3d9a4", "#e9cd85", "#fff3cf", "#c9a24b"];
+    for (var i = 0; i < 40; i++) {
+      var p = document.createElement("span");
+      p.className = "polvo";
+      var tp2 = 3 + Math.random() * 6;
+      p.style.width = tp2 + "px"; p.style.height = tp2 + "px";
+      p.style.left = "50%"; p.style.top = (18 + Math.random() * 62) + "%";
+      p.style.background = dorados[i % dorados.length];
+      p.style.setProperty("--x", ((Math.random() - 0.5) * 300) + "px");
+      p.style.setProperty("--y", ((Math.random() - 0.5) * 260) + "px");
+      p.style.animationDelay = (0.15 + Math.random() * 0.25) + "s";
+      tarjeta.appendChild(p);
+    }
     setTimeout(function () {
       apertura.classList.add("abierto");
       btnMusica.style.display = "block";
-    }, 1000);
+    }, 1300);
   });
   btnMusica.addEventListener("click", function () {
     if (musica.paused) { musica.play().catch(function () {}); btnMusica.textContent = "🔊"; }
