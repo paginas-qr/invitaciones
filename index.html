@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Animación LED · Invitaciones Digitales</title>
+<meta name="description" content="Invitaciones digitales personalizadas para bodas, XV años y bautizos. Ninguna invitación se repite: la tuya se abre como tú quieras.">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background:#17101f; color:#f5efe6; min-height:100vh; }
+  .wrap { max-width:520px; margin:0 auto; padding:36px 22px 48px; text-align:center; }
+  .marca { font-size:.8rem; letter-spacing:.35em; text-transform:uppercase; color:#d9b45c; }
+  h1 { font-family: Georgia, 'Times New Roman', serif; font-size:2.1rem; font-weight:normal; margin:10px 0 4px; }
+  h1 span { color:#e8a2bf; }
+  .tagline { font-family: Georgia, serif; font-style:italic; color:#cfc4dd; margin-bottom:8px; }
+  .pitch { font-size:.98rem; line-height:1.55; color:#e9e2f2; margin:18px 0 6px; }
+  .pitch strong { color:#d9b45c; }
+  .sub { font-size:.88rem; color:#b7aac9; line-height:1.5; margin-bottom:30px; }
+  .btn-demo { display:block; text-decoration:none; border-radius:18px; padding:20px 18px; margin:0 0 16px; text-align:left; position:relative; overflow:hidden; transition:transform .15s ease; }
+  .btn-demo:active { transform:scale(.98); }
+  .btn-demo .tipo { font-family: Georgia, serif; font-size:1.5rem; display:block; }
+  .btn-demo .ej { font-size:.85rem; opacity:.85; display:block; margin-top:2px; }
+  .btn-demo .flecha { position:absolute; right:18px; top:50%; transform:translateY(-50%); font-size:1.6rem; opacity:.7; }
+  .b-boda { background:linear-gradient(135deg,#5e1224,#7d1f36); color:#f7ead9; border:1px solid #c9a24b; }
+  .b-xv { background:linear-gradient(135deg,#f3b8cd,#e77fa2); color:#5b1030; border:1px solid #d9b45c; }
+  .b-bautizo { background:linear-gradient(135deg,#cfe6f7,#a8cdea); color:#274b63; border:1px solid #fff; }
+  .como { text-align:left; background:#221831; border:1px solid #3a2a52; border-radius:14px; padding:16px 18px; margin:26px 0; }
+  .como h2 { font-size:.95rem; letter-spacing:.12em; text-transform:uppercase; color:#d9b45c; margin-bottom:10px; }
+  .como li { margin:0 0 8px 18px; font-size:.92rem; line-height:1.5; color:#e9e2f2; }
+  .wa { display:block; background:#25d366; color:#0b3d20; font-weight:bold; font-size:1.05rem; text-decoration:none; padding:16px; border-radius:999px; margin-top:10px; box-shadow:0 6px 18px rgba(37,211,102,.35); }
+  .wa small { display:block; font-weight:normal; font-size:.8rem; margin-top:2px; }
+  .pie { margin-top:28px; font-size:.78rem; color:#8d7fa8; line-height:1.6; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="marca">Animación LED</div>
+  <h1>Invitaciones <span>Digitales</span></h1>
+  <p class="tagline">La forma en que abre… es lo que vende.</p>
+
+  <p class="pitch">Aquí no hay plantillas repetidas. <strong>Ninguna invitación se repite:</strong> cada una se diseña con tu temática, tus colores y la forma de abrir que tú elijas — con tu canción sonando desde el primer toque.</p>
+  <p class="sub">Toca un ejemplo y míralo como lo verán tus invitados, directo en el teléfono:</p>
+
+  <a class="btn-demo b-boda" href="boda.html">
+    <span class="tipo">💍 Boda</span>
+    <span class="ej">Ver ejemplo · J &amp; C</span>
+    <span class="flecha">›</span>
+  </a>
+  <a class="btn-demo b-xv" href="xv.html">
+    <span class="tipo">👑 XV años</span>
+    <span class="ej">Ver ejemplo · Karla</span>
+    <span class="flecha">›</span>
+  </a>
+  <a class="btn-demo b-bautizo" href="bautizo.html">
+    <span class="tipo">🕊️ Bautizo</span>
+    <span class="ej">Ver ejemplo · Rafa</span>
+    <span class="flecha">›</span>
+  </a>
+
+  <div class="como">
+    <h2>¿Cómo es la tuya?</h2>
+    <ul>
+      <li>Nos dices tu <strong>temática</strong> (cuento de hadas, medieval, clásica, pop… la que traigas).</li>
+      <li>Elegimos los <strong>colores</strong> de tu vestido y tu fiesta.</li>
+      <li>Escoges cómo se <strong>abre</strong>: caja de terciopelo, cortina, pergamino, lluvia de brillitos de tu color…</li>
+      <li>Te mostramos <strong>3 modelos</strong> a tu gusto antes de armar la tuya.</li>
+    </ul>
+  </div>
+
+  <a class="wa" id="btnWhats" href="#" target="_blank" rel="noopener">
+    💬 Quiero información por WhatsApp
+    <small>Te atendemos sin compromiso</small>
+  </a>
+
+  <p class="pie">Animación LED · Invitaciones — Tehuacán, Puebla<br>Invitaciones digitales para bodas, XV años, bautizos y cumpleaños.</p>
+</div>
+
+<script>
+  /* ============================================================
+     CONFIGURACIÓN — Carlos: cuando compres el número nuevo de
+     Invitaciones, cámbialo AQUÍ (solo dígitos, con lada de país).
+     Ejemplo: "5212381234567"
+     ============================================================ */
+  var WHATSAPP_NUMERO = "522383463628";
+
+  /* Códigos de los QR por estudio (vienen en el enlace ?e=...) */
+  var ESTUDIOS = {
+    "mls": "Dance Estudio MLS",
+    "palcache": "Academia Pal Cache",
+    "isdance": "IS Dance Studio",
+    "fpm": "Dance Experience FPM",
+    "fenix": "Fenix Dance Family",
+    "artepuro": "Arte Puro",
+    "porte": "Porte Latino",
+    "era": "Academia ERA",
+    "kings": "The Kings",
+    "brillante": "Academia Brillante Amanecer",
+    "tm": "Dance Studios TM",
+    "central": "Dance Central DC",
+    "merry": "Merry Angel Dance"
+  };
+
+  (function () {
+    var params = new URLSearchParams(window.location.search);
+    var cod = (params.get("e") || "").toLowerCase();
+    var estudio = ESTUDIOS[cod];
+    var mensaje = estudio
+      ? "Hola, vengo del Estudio " + estudio + " y quiero información de las invitaciones digitales"
+      : "Hola, quiero información de las invitaciones digitales";
+    document.getElementById("btnWhats").href =
+      "https://wa.me/" + WHATSAPP_NUMERO + "?text=" + encodeURIComponent(mensaje);
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>J &amp; C — Nuestra Boda</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Segoe UI', Arial, sans-serif; background:#faf5ec; color:#3a2430; }
+  .wrap { max-width:520px; margin:0 auto; padding:0 0 40px; }
+
+  /* ===== APERTURA: caja de terciopelo ===== */
+  #apertura { position:fixed; inset:0; z-index:50; background:radial-gradient(ellipse at center,#7d1f36 0%,#42091a 70%); display:flex; flex-direction:column; align-items:center; justify-content:center; cursor:pointer; transition:opacity .9s ease; padding:20px; text-align:center; }
+  #apertura.abierto { opacity:0; pointer-events:none; }
+  #apertura .nombres { font-family:Georgia,serif; color:#f3d9a4; font-size:2rem; letter-spacing:.15em; margin-bottom:6px; }
+  #apertura .fecha { color:#e8c9cf; letter-spacing:.3em; font-size:.8rem; margin-bottom:38px; }
+  .escena { perspective:900px; }
+  .caja { position:relative; width:230px; height:150px; margin:0 auto; }
+  .caja .base { position:absolute; inset:0; background:linear-gradient(180deg,#8e2438,#5e1224); border:2px solid #c9a24b; border-radius:10px; box-shadow:0 24px 50px rgba(0,0,0,.5); display:flex; align-items:center; justify-content:center; }
+  .anillo { font-size:3.4rem; filter:drop-shadow(0 0 14px rgba(255,215,130,.9)); animation:brillo 2s ease-in-out infinite; }
+  @keyframes brillo { 0%,100%{transform:scale(1)} 50%{transform:scale(1.08)} }
+  .caja .tapa { position:absolute; inset:0; background:linear-gradient(180deg,#a02c46,#6d1429); border:2px solid #c9a24b; border-radius:10px; transform-origin:top center; transition:transform 1.3s cubic-bezier(.6,0,.3,1); display:flex; align-items:center; justify-content:center; backface-visibility:hidden; }
+  .caja .tapa span { font-family:Georgia,serif; color:#f3d9a4; letter-spacing:.25em; font-size:.85rem; border:1px solid #c9a24b; padding:6px 14px; border-radius:999px; }
+  #apertura.abriendo .tapa { transform:rotateX(-112deg); }
+  #apertura .toca { margin-top:42px; color:#f7ead9; font-size:.95rem; letter-spacing:.2em; text-transform:uppercase; animation:parpadeo 1.8s ease-in-out infinite; }
+  @keyframes parpadeo { 0%,100%{opacity:.55} 50%{opacity:1} }
+
+  /* ===== CONTENIDO ===== */
+  .hero { text-align:center; padding:44px 24px 10px; }
+  .hero .mini { letter-spacing:.35em; font-size:.75rem; color:#a2752f; text-transform:uppercase; }
+  .hero h1 { font-family:Georgia,serif; font-weight:normal; font-size:3rem; color:#5e1224; margin:8px 0 2px; }
+  .hero .amp { color:#c9a24b; }
+  .hero .frase { font-family:Georgia,serif; font-style:italic; color:#7a5a68; }
+  .hero .fecha-grande { margin-top:14px; font-size:1.05rem; letter-spacing:.12em; color:#3a2430; }
+  .foto { width:100%; display:block; }
+  .marco-foto { margin:22px 18px 0; border:1px solid #c9a24b; padding:8px; background:#fff; box-shadow:0 8px 24px rgba(94,18,36,.12); }
+  section { padding:30px 24px 6px; text-align:center; }
+  h2 { font-family:Georgia,serif; font-weight:normal; font-size:1.55rem; color:#5e1224; margin-bottom:6px; }
+  .linea { width:56px; height:2px; background:#c9a24b; margin:10px auto 16px; }
+  p.txt { line-height:1.6; font-size:.97rem; color:#55404c; }
+  .cuenta { display:flex; justify-content:center; gap:10px; margin-top:8px; }
+  .cuenta .num { background:#5e1224; color:#f7ead9; border-radius:12px; min-width:66px; padding:10px 4px; }
+  .cuenta .num b { display:block; font-size:1.5rem; font-family:Georgia,serif; }
+  .cuenta .num small { font-size:.65rem; letter-spacing:.15em; text-transform:uppercase; color:#e8c9cf; }
+  video.video { width:100%; border-radius:14px; display:block; box-shadow:0 10px 26px rgba(94,18,36,.25); }
+  .lugar { background:#fff; border:1px solid #e7d9c3; border-radius:14px; padding:18px; margin-bottom:14px; }
+  .lugar h3 { font-family:Georgia,serif; font-weight:normal; color:#5e1224; font-size:1.2rem; }
+  .lugar p { font-size:.92rem; color:#55404c; margin:4px 0 12px; line-height:1.5; }
+  .btn-mapa { display:inline-block; background:#5e1224; color:#f7ead9; text-decoration:none; padding:11px 22px; border-radius:999px; font-size:.92rem; }
+  .itin { text-align:left; max-width:340px; margin:0 auto; }
+  .itin li { list-style:none; display:flex; gap:14px; padding:9px 0; border-bottom:1px dashed #e0cfb2; font-size:.97rem; }
+  .itin li b { font-family:Georgia,serif; color:#a2752f; min-width:86px; }
+  .paleta { display:flex; justify-content:center; gap:10px; margin-top:12px; }
+  .paleta i { width:38px; height:38px; border-radius:50%; display:block; border:2px solid #fff; box-shadow:0 2px 8px rgba(0,0,0,.18); }
+  .polaroid { background:#fff; padding:10px 10px 14px; box-shadow:0 8px 20px rgba(0,0,0,.15); margin:0 auto 20px; max-width:300px; }
+  .polaroid img { width:100%; height:230px; object-fit:cover; display:block; }
+  .polaroid figcaption { font-family:Georgia,serif; font-style:italic; color:#55404c; padding-top:10px; font-size:.95rem; text-align:center; }
+  .regalos { background:#fdf8ef; border:1px solid #e7d9c3; border-radius:14px; padding:20px 18px; }
+  .btn-suave { display:inline-block; background:#fff; border:1px solid #c9a24b; color:#5e1224; padding:10px 18px; border-radius:999px; font-size:.9rem; cursor:pointer; margin:4px; }
+  .datos-banco { display:none; margin-top:14px; background:#fff; border:1px dashed #c9a24b; border-radius:10px; padding:14px; font-size:.95rem; line-height:1.7; }
+  .datos-banco.visible { display:block; }
+  .rsvp input { width:100%; max-width:340px; padding:13px; border:1px solid #d8c6a5; border-radius:10px; font-size:1rem; margin-bottom:12px; text-align:center; }
+  .btn-si { background:#25d366; color:#083d1e; border:none; font-weight:bold; padding:14px 22px; border-radius:999px; font-size:1rem; cursor:pointer; margin:4px; }
+  .btn-no { background:#fff; color:#5e1224; border:1px solid #5e1224; padding:14px 22px; border-radius:999px; font-size:1rem; cursor:pointer; margin:4px; }
+  #btnMusica { position:fixed; right:16px; bottom:16px; z-index:40; width:52px; height:52px; border-radius:50%; border:1px solid #c9a24b; background:#5e1224; color:#f7ead9; font-size:1.3rem; cursor:pointer; display:none; box-shadow:0 6px 16px rgba(0,0,0,.3); }
+  footer { text-align:center; padding:34px 20px 6px; color:#9b8494; font-size:.8rem; }
+  footer .marca { color:#a2752f; letter-spacing:.2em; }
+</style>
+</head>
+<body>
+
+<!-- APERTURA -->
+<div id="apertura">
+  <div class="nombres">J &amp; C</div>
+  <div class="fecha">12 · JUNIO · 2027</div>
+  <div class="escena">
+    <div class="caja">
+      <div class="base"><div class="anillo">💍</div></div>
+      <div class="tapa"><span>NUESTRA BODA</span></div>
+    </div>
+  </div>
+  <div class="toca">Toca para abrir</div>
+</div>
+
+<audio id="musica" src="assets/musica-boda.mp3" loop preload="auto"></audio>
+<button id="btnMusica" aria-label="Pausar o reproducir la música">🔊</button>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="mini">¡Nos casamos!</div>
+    <h1>J <span class="amp">&amp;</span> C</h1>
+    <p class="frase">«Y de pronto, supe que eras tú.»</p>
+    <p class="fecha-grande">SÁBADO 12 DE JUNIO DE 2027</p>
+  </div>
+
+  <div class="marco-foto">
+    <img class="foto" src="assets/boda.jpg" alt="J y C, los novios">
+  </div>
+
+  <section>
+    <h2>Falta muy poco…</h2>
+    <div class="linea"></div>
+    <div class="cuenta">
+      <div class="num"><b id="cd-d">–</b><small>Días</small></div>
+      <div class="num"><b id="cd-h">–</b><small>Horas</small></div>
+      <div class="num"><b id="cd-m">–</b><small>Min</small></div>
+      <div class="num"><b id="cd-s">–</b><small>Seg</small></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Nuestro primer baile</h2>
+    <div class="linea"></div>
+    <video class="video" autoplay muted loop playsinline poster="assets/boda.jpg">
+      <source src="assets/boda-video.mp4" type="video/mp4">
+    </video>
+  </section>
+
+  <section>
+    <h2>¿Dónde y a qué hora?</h2>
+    <div class="linea"></div>
+    <div class="lugar">
+      <h3>⛪ Ceremonia</h3>
+      <p>Catedral de Tehuacán<br>4:00 PM</p>
+      <a class="btn-mapa" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Catedral+de+Tehuac%C3%A1n+Puebla">📍 Cómo llegar</a>
+    </div>
+    <div class="lugar">
+      <h3>🥂 Recepción</h3>
+      <p>Salón Jardín Imperial, Tehuacán<br>6:00 PM</p>
+      <a class="btn-mapa" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Sal%C3%B3n+de+eventos+Tehuac%C3%A1n+Puebla">📍 Cómo llegar</a>
+    </div>
+  </section>
+
+  <section>
+    <h2>Itinerario del día</h2>
+    <div class="linea"></div>
+    <ul class="itin">
+      <li><b>4:00 PM</b> Ceremonia religiosa</li>
+      <li><b>6:00 PM</b> Recepción de invitados</li>
+      <li><b>7:00 PM</b> Cena</li>
+      <li><b>8:30 PM</b> Nuestro primer baile</li>
+      <li><b>9:00 PM</b> ¡A celebrar!</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Nuestra historia</h2>
+    <div class="linea"></div>
+    <figure class="polaroid">
+      <img src="assets/boda.jpg" alt="El día que nos conocimos" style="object-position:center 20%;">
+      <figcaption>2019 · El día que nos conocimos</figcaption>
+    </figure>
+    <figure class="polaroid">
+      <img src="assets/boda.jpg" alt="La propuesta" style="object-position:center 60%;">
+      <figcaption>2025 · La propuesta 💍</figcaption>
+    </figure>
+    <figure class="polaroid">
+      <img src="assets/boda.jpg" alt="Nos casamos" style="object-position:center 85%;">
+      <figcaption>2027 · ¡Nos casamos!</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Código de vestimenta</h2>
+    <div class="linea"></div>
+    <p class="txt">Etiqueta formal. Si quieres ir a tono con nuestra boda, estos son los colores de la fiesta:</p>
+    <div class="paleta">
+      <i style="background:#a8b79a"></i><i style="background:#c9a24b"></i><i style="background:#e3b7c4"></i><i style="background:#2e4057"></i><i style="background:#6d1429"></i>
+    </div>
+    <p class="txt" style="margin-top:12px; font-size:.88rem;">Por favor, el blanco es solo para la novia 🤍</p>
+  </section>
+
+  <section>
+    <h2>Mesa de regalos</h2>
+    <div class="linea"></div>
+    <div class="regalos">
+      <p class="txt"><strong>Tu presencia es nuestro mejor regalo.</strong><br>Si quieres tener un detalle con nosotros, un sobre nos ayudará a empezar nuestra vida juntos.</p>
+      <div style="margin-top:12px;">
+        <span class="btn-suave">✉️ Regalo en sobre</span>
+        <span class="btn-suave">🎁 Obsequio libre</span>
+      </div>
+      <div style="margin-top:10px;">
+        <button class="btn-suave" id="btnTransf" type="button">¿Prefieres transferir? Toca aquí</button>
+      </div>
+      <div class="datos-banco" id="datosBanco">
+        Banco: BBVA<br>
+        Titular: J &amp; C<br>
+        CLABE: <span id="clabe">012180000012345678</span><br>
+        <button class="btn-suave" id="btnCopiar" type="button">📋 Copiar CLABE</button>
+        <div style="font-size:.75rem; color:#9b8494; margin-top:6px;">(Datos de ejemplo en esta muestra)</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rsvp">
+    <h2>Confirma tu asistencia</h2>
+    <div class="linea"></div>
+    <p class="txt" style="margin-bottom:14px;">Tu presencia hace este momento único. Confírmanos por WhatsApp:</p>
+    <input id="nombreInv" type="text" placeholder="Escribe tu nombre completo">
+    <div>
+      <button class="btn-si" id="btnSi" type="button">✅ Sí, asistiré</button>
+      <button class="btn-no" id="btnNo" type="button">No podré ir</button>
+    </div>
+  </section>
+
+  <footer>
+    <div class="marca">ANIMACIÓN LED</div>
+    Invitación por Animación LED
+  </footer>
+</div>
+
+<script>
+  /* ============================================================
+     CONFIGURACIÓN — Carlos: cuando compres el número nuevo de
+     Invitaciones, cámbialo AQUÍ (solo dígitos, con lada de país).
+     ============================================================ */
+  var NUMERO_WHATSAPP = "522383463628";
+
+  var EVENTO = "la boda de J & C";
+  var FECHA_EVENTO = new Date("2027-06-12T16:00:00-06:00").getTime();
+
+  /* --- Apertura + música desde el primer toque --- */
+  var apertura = document.getElementById("apertura");
+  var musica = document.getElementById("musica");
+  var btnMusica = document.getElementById("btnMusica");
+  apertura.addEventListener("click", function () {
+    apertura.classList.add("abriendo");
+    musica.play().catch(function () {});
+    setTimeout(function () {
+      apertura.classList.add("abierto");
+      btnMusica.style.display = "block";
+    }, 1000);
+  });
+  btnMusica.addEventListener("click", function () {
+    if (musica.paused) { musica.play().catch(function () {}); btnMusica.textContent = "🔊"; }
+    else { musica.pause(); btnMusica.textContent = "🔇"; }
+  });
+
+  /* --- Cuenta regresiva --- */
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function tick() {
+    var d = Math.max(0, FECHA_EVENTO - Date.now());
+    document.getElementById("cd-d").textContent = Math.floor(d / 86400000);
+    document.getElementById("cd-h").textContent = pad(Math.floor(d / 3600000) % 24);
+    document.getElementById("cd-m").textContent = pad(Math.floor(d / 60000) % 60);
+    document.getElementById("cd-s").textContent = pad(Math.floor(d / 1000) % 60);
+  }
+  tick(); setInterval(tick, 1000);
+
+  /* --- Mesa de regalos: datos ocultos tras un toque --- */
+  document.getElementById("btnTransf").addEventListener("click", function () {
+    document.getElementById("datosBanco").classList.toggle("visible");
+  });
+  document.getElementById("btnCopiar").addEventListener("click", function () {
+    var c = document.getElementById("clabe").textContent;
+    if (navigator.clipboard) { navigator.clipboard.writeText(c); }
+    this.textContent = "✅ ¡Copiada!";
+  });
+
+  /* --- Confirmación por WhatsApp --- */
+  function confirmar(asiste) {
+    var nombre = document.getElementById("nombreInv").value.trim();
+    var msg = asiste
+      ? "Hola, soy " + (nombre || "un invitado") + ". Confirmo mi asistencia a " + EVENTO + " 🎉"
+      : "Hola, soy " + (nombre || "un invitado") + ". Lamentablemente no podré asistir a " + EVENTO + ". ¡Muchas felicidades!";
+    window.open("https://wa.me/" + NUMERO_WHATSAPP + "?text=" + encodeURIComponent(msg), "_blank");
+  }
+  document.getElementById("btnSi").addEventListener("click", function () { confirmar(true); });
+  document.getElementById("btnNo").addEventListener("click", function () { confirmar(false); });
+</script>
+</body>
+</html>

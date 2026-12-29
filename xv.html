@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Karla — Mis XV Años</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Segoe UI', Arial, sans-serif; background:#fff7fa; color:#4a2436; }
+  .wrap { max-width:520px; margin:0 auto; padding:0 0 40px; }
+
+  /* ===== APERTURA: explosión de brillitos ===== */
+  #apertura { position:fixed; inset:0; z-index:50; background:radial-gradient(ellipse at center,#8a2b52 0%,#4a1030 75%); display:flex; flex-direction:column; align-items:center; justify-content:center; cursor:pointer; transition:opacity .8s ease; text-align:center; padding:20px; overflow:hidden; }
+  #apertura.abierto { opacity:0; pointer-events:none; }
+  #apertura .mis { letter-spacing:.4em; color:#f6cf8b; font-size:.85rem; text-transform:uppercase; }
+  #apertura .nombre { font-family:Georgia,serif; font-size:3.6rem; color:#ffd9e8; margin:8px 0 2px; text-shadow:0 0 26px rgba(255,150,190,.65); }
+  #apertura .corona { font-size:2rem; }
+  #apertura .toca { margin-top:34px; color:#ffeef5; font-size:.95rem; letter-spacing:.2em; text-transform:uppercase; animation:parpadeo 1.8s ease-in-out infinite; }
+  @keyframes parpadeo { 0%,100%{opacity:.55} 50%{opacity:1} }
+  .brillito { position:absolute; width:8px; height:8px; border-radius:50%; pointer-events:none; animation:explotar 1.05s ease-out forwards; }
+  @keyframes explotar { to { transform:translate(var(--x),var(--y)) scale(0); opacity:0; } }
+
+  /* ===== CONTENIDO ===== */
+  .hero { text-align:center; padding:42px 24px 8px; }
+  .hero .mini { letter-spacing:.35em; font-size:.75rem; color:#c2185b; text-transform:uppercase; }
+  .hero h1 { font-family:Georgia,serif; font-weight:normal; font-size:3.2rem; color:#a4133c; margin:6px 0 2px; }
+  .hero .frase { font-family:Georgia,serif; font-style:italic; color:#8a5570; }
+  .hero .fecha-grande { margin-top:12px; letter-spacing:.1em; font-size:1.02rem; }
+  .marco-foto { margin:22px 18px 0; border:1px solid #e8a2bf; padding:8px; background:#fff; box-shadow:0 8px 24px rgba(164,19,60,.14); border-radius:6px; }
+  .foto { width:100%; display:block; border-radius:4px; }
+  section { padding:30px 24px 6px; text-align:center; }
+  h2 { font-family:Georgia,serif; font-weight:normal; font-size:1.55rem; color:#a4133c; margin-bottom:6px; }
+  .linea { width:56px; height:2px; background:linear-gradient(90deg,#e77fa2,#d9b45c,#e77fa2); margin:10px auto 16px; }
+  p.txt { line-height:1.6; font-size:.97rem; color:#6b4256; }
+  .cuenta { display:flex; justify-content:center; gap:10px; margin-top:8px; }
+  .cuenta .num { background:linear-gradient(160deg,#c2185b,#8a2b52); color:#fff; border-radius:12px; min-width:66px; padding:10px 4px; }
+  .cuenta .num b { display:block; font-size:1.5rem; font-family:Georgia,serif; }
+  .cuenta .num small { font-size:.65rem; letter-spacing:.15em; text-transform:uppercase; color:#ffd9e8; }
+  video.video { width:100%; border-radius:14px; display:block; box-shadow:0 10px 26px rgba(164,19,60,.25); }
+  .lugar { background:#fff; border:1px solid #f3cfdd; border-radius:14px; padding:18px; margin-bottom:14px; }
+  .lugar h3 { font-family:Georgia,serif; font-weight:normal; color:#a4133c; font-size:1.2rem; }
+  .lugar p { font-size:.92rem; color:#6b4256; margin:4px 0 12px; line-height:1.5; }
+  .btn-mapa { display:inline-block; background:#a4133c; color:#fff; text-decoration:none; padding:11px 22px; border-radius:999px; font-size:.92rem; }
+  .itin { text-align:left; max-width:340px; margin:0 auto; }
+  .itin li { list-style:none; display:flex; gap:14px; padding:9px 0; border-bottom:1px dashed #f0c3d4; font-size:.97rem; }
+  .itin li b { font-family:Georgia,serif; color:#c2185b; min-width:86px; }
+  .rsvp input { width:100%; max-width:340px; padding:13px; border:1px solid #eec3d3; border-radius:10px; font-size:1rem; margin-bottom:12px; text-align:center; }
+  .btn-si { background:#25d366; color:#083d1e; border:none; font-weight:bold; padding:14px 22px; border-radius:999px; font-size:1rem; cursor:pointer; margin:4px; }
+  .btn-no { background:#fff; color:#a4133c; border:1px solid #a4133c; padding:14px 22px; border-radius:999px; font-size:1rem; cursor:pointer; margin:4px; }
+  #btnMusica { position:fixed; right:16px; bottom:16px; z-index:40; width:52px; height:52px; border-radius:50%; border:1px solid #d9b45c; background:#a4133c; color:#fff; font-size:1.3rem; cursor:pointer; display:none; box-shadow:0 6px 16px rgba(0,0,0,.3); }
+  footer { text-align:center; padding:34px 20px 6px; color:#b08a9c; font-size:.8rem; }
+  footer .marca { color:#c2185b; letter-spacing:.2em; }
+</style>
+</head>
+<body>
+
+<!-- APERTURA -->
+<div id="apertura">
+  <div class="corona">👑</div>
+  <div class="mis">Mis XV años</div>
+  <div class="nombre">Karla</div>
+  <div class="toca">Toca para abrir ✨</div>
+</div>
+
+<audio id="musica" src="assets/musica-xv.mp3" loop preload="auto"></audio>
+<button id="btnMusica" aria-label="Pausar o reproducir la música">🔊</button>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="mini">Mis XV años</div>
+    <h1>Karla</h1>
+    <p class="frase">«Quince años de risas, de sueños y de amor.<br>Hoy el mundo se detiene para celebrarte a ti.»</p>
+    <p class="fecha-grande">SÁBADO 18 DE SEPTIEMBRE DE 2027 · 6:00 PM</p>
+  </div>
+
+  <div class="marco-foto">
+    <img class="foto" src="assets/xv.jpg" alt="Karla, la quinceañera">
+  </div>
+
+  <section>
+    <h2>La cuenta regresiva</h2>
+    <div class="linea"></div>
+    <div class="cuenta">
+      <div class="num"><b id="cd-d">–</b><small>Días</small></div>
+      <div class="num"><b id="cd-h">–</b><small>Horas</small></div>
+      <div class="num"><b id="cd-m">–</b><small>Min</small></div>
+      <div class="num"><b id="cd-s">–</b><small>Seg</small></div>
+    </div>
+    <p class="txt" style="margin-top:16px;">Con la bendición de Dios y de mis padres,<br>te invito a celebrar conmigo este gran día.</p>
+  </section>
+
+  <section>
+    <h2>Mi vals</h2>
+    <div class="linea"></div>
+    <video class="video" autoplay muted loop playsinline poster="assets/xv.jpg">
+      <source src="assets/xv-video.mp4" type="video/mp4">
+    </video>
+  </section>
+
+  <section>
+    <h2>¿Dónde será?</h2>
+    <div class="linea"></div>
+    <div class="lugar">
+      <h3>🎉 Salón Los Jardines</h3>
+      <p>Tehuacán, Puebla<br>Recepción desde las 6:00 PM</p>
+      <a class="btn-mapa" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Sal%C3%B3n+de+eventos+Tehuac%C3%A1n+Puebla">📍 Cómo llegar</a>
+    </div>
+  </section>
+
+  <section>
+    <h2>Itinerario de la noche</h2>
+    <div class="linea"></div>
+    <ul class="itin">
+      <li><b>6:00 PM</b> Recepción de invitados</li>
+      <li><b>7:00 PM</b> Ingreso de la quinceañera</li>
+      <li><b>7:30 PM</b> Vals con mis papás</li>
+      <li><b>8:30 PM</b> Cena</li>
+      <li><b>9:30 PM</b> ¡Hora loca!</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Código de vestimenta</h2>
+    <div class="linea"></div>
+    <p class="txt">Casual elegante ✨</p>
+    <p class="txt" style="font-size:.9rem; margin-top:6px;">Por favor, evita el <strong>rosa</strong> y el <strong>dorado</strong>: son los colores de la festejada. ¡Gracias por tu consideración!</p>
+  </section>
+
+  <section class="rsvp">
+    <h2>Confirma tu asistencia</h2>
+    <div class="linea"></div>
+    <p class="txt" style="margin-bottom:14px;">Tu presencia hace este momento único. Confírmanos por WhatsApp:</p>
+    <input id="nombreInv" type="text" placeholder="Escribe tu nombre completo">
+    <div>
+      <button class="btn-si" id="btnSi" type="button">✅ Sí, asistiré</button>
+      <button class="btn-no" id="btnNo" type="button">No podré ir</button>
+    </div>
+  </section>
+
+  <footer>
+    <div class="marca">ANIMACIÓN LED</div>
+    Invitación por Animación LED
+  </footer>
+</div>
+
+<script>
+  /* ============================================================
+     CONFIGURACIÓN — Carlos: cuando compres el número nuevo de
+     Invitaciones, cámbialo AQUÍ (solo dígitos, con lada de país).
+     ============================================================ */
+  var NUMERO_WHATSAPP = "522383463628";
+
+  var EVENTO = "los XV años de Karla";
+  var FECHA_EVENTO = new Date("2027-09-18T18:00:00-06:00").getTime();
+
+  /* --- Apertura: explosión de brillitos + música --- */
+  var apertura = document.getElementById("apertura");
+  var musica = document.getElementById("musica");
+  var btnMusica = document.getElementById("btnMusica");
+  apertura.addEventListener("click", function () {
+    musica.play().catch(function () {});
+    var colores = ["#ffd9e8", "#f6cf8b", "#ffffff", "#e77fa2", "#d9b45c"];
+    for (var i = 0; i < 80; i++) {
+      var s = document.createElement("span");
+      s.className = "brillito";
+      var ang = Math.random() * Math.PI * 2;
+      var dist = 120 + Math.random() * 320;
+      s.style.setProperty("--x", Math.cos(ang) * dist + "px");
+      s.style.setProperty("--y", Math.sin(ang) * dist + "px");
+      s.style.left = "50%"; s.style.top = "50%";
+      s.style.background = colores[i % colores.length];
+      s.style.animationDelay = (Math.random() * 0.15) + "s";
+      apertura.appendChild(s);
+    }
+    setTimeout(function () {
+      apertura.classList.add("abierto");
+      btnMusica.style.display = "block";
+    }, 750);
+  });
+  btnMusica.addEventListener("click", function () {
+    if (musica.paused) { musica.play().catch(function () {}); btnMusica.textContent = "🔊"; }
+    else { musica.pause(); btnMusica.textContent = "🔇"; }
+  });
+
+  /* --- Cuenta regresiva --- */
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function tick() {
+    var d = Math.max(0, FECHA_EVENTO - Date.now());
+    document.getElementById("cd-d").textContent = Math.floor(d / 86400000);
+    document.getElementById("cd-h").textContent = pad(Math.floor(d / 3600000) % 24);
+    document.getElementById("cd-m").textContent = pad(Math.floor(d / 60000) % 60);
+    document.getElementById("cd-s").textContent = pad(Math.floor(d / 1000) % 60);
+  }
+  tick(); setInterval(tick, 1000);
+
+  /* --- Confirmación por WhatsApp --- */
+  function confirmar(asiste) {
+    var nombre = document.getElementById("nombreInv").value.trim();
+    var msg = asiste
+      ? "Hola, soy " + (nombre || "un invitado") + ". Confirmo mi asistencia a " + EVENTO + " 🎉"
+      : "Hola, soy " + (nombre || "un invitado") + ". Lamentablemente no podré asistir a " + EVENTO + ". ¡Muchas felicidades!";
+    window.open("https://wa.me/" + NUMERO_WHATSAPP + "?text=" + encodeURIComponent(msg), "_blank");
+  }
+  document.getElementById("btnSi").addEventListener("click", function () { confirmar(true); });
+  document.getElementById("btnNo").addEventListener("click", function () { confirmar(false); });
+</script>
+</body>
+</html>
